@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0D0D0D">
+  <title>Seif Eldaby — Hardware &amp; PCB Design Engineer</title>
+  <meta name="description" content="Seif Eldaby — Hardware &amp; PCB Design Engineer at Eldaby PCB, Assiut, Egypt. Save contact or connect via WhatsApp, LinkedIn, GitHub, and Portfolio.">
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Seif Eldaby — Hardware &amp; PCB Design Engineer">
+  <meta property="og:description" content="Eldaby PCB • Assiut, Egypt. Save contact or connect via WhatsApp, LinkedIn, GitHub, and Portfolio.">
+  <meta property="og:url" content="https://seifeldaby.github.io/portfolio/card/">
+  <meta property="og:image" content="https://seifeldaby.github.io/portfolio/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Seif Eldaby — Hardware &amp; PCB Design Engineer">
+  <meta name="twitter:description" content="Eldaby PCB • Assiut, Egypt. Save contact or connect via WhatsApp, LinkedIn, GitHub, and Portfolio.">
+  <meta name="twitter:image" content="https://seifeldaby.github.io/portfolio/assets/og-image.png">
+
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon.png">
+  <link rel="shortcut icon" href="../assets/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="../assets/favicon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #0D0D0D;
+      --surface: #151515;
+      --surface-hover: #1C1C1C;
+      --gold: #C9A84C;
+      --gold-light: #E4C770;
+      --border: rgba(201, 168, 76, 0.22);
+      --border-hover: rgba(228, 199, 112, 0.48);
+      --text: #F4F1EA;
+      --text-secondary: #B5AFA2;
+      --text-muted: #7C776C;
+    }
+
+    html {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 85% 42% at 50% 0%, rgba(201, 168, 76, 0.16) 0%, rgba(201, 168, 76, 0.04) 45%, transparent 72%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M0 32h20V12h24' stroke='%23C9A84C' stroke-width='0.9' fill='none' opacity='0.09'/%3E%3Cpath d='M64 32H44v20H20' stroke='%23C9A84C' stroke-width='0.9' fill='none' opacity='0.07'/%3E%3Ccircle cx='20' cy='12' r='1.6' fill='%23C9A84C' opacity='0.14'/%3E%3Ccircle cx='44' cy='52' r='1.6' fill='%23C9A84C' opacity='0.12'/%3E%3Ccircle cx='44' cy='12' r='1.2' fill='none' stroke='%23C9A84C' stroke-width='0.8' opacity='0.11'/%3E%3C/svg%3E");
+      background-repeat: no-repeat, repeat;
+      background-size: 100% 520px, 64px 64px;
+      background-attachment: fixed;
+      padding:
+        calc(24px + env(safe-area-inset-top, 0px))
+        calc(18px + env(safe-area-inset-right, 0px))
+        calc(32px + env(safe-area-inset-bottom, 0px))
+        calc(18px + env(safe-area-inset-left, 0px));
+    }
+
+    .card-wrap {
+      width: 100%;
+      max-width: 400px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Header */
+    .profile-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding-top: 8px;
+    }
+
+    .logo-box {
+      position: relative;
+      width: 88px;
+      height: 88px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, #1B1811 0%, #121212 100%);
+      border: 1.5px solid rgba(201, 168, 76, 0.55);
+      box-shadow:
+        0 0 0 1px rgba(228, 199, 112, 0.1) inset,
+        0 12px 32px rgba(0, 0, 0, 0.55),
+        0 0 36px rgba(201, 168, 76, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px;
+      margin-bottom: 18px;
+    }
+
+    .logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 0 8px rgba(201, 168, 76, 0.25));
+    }
+
+    .logo-fallback {
+      display: none;
+      font-size: 2.5rem;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      user-select: none;
+    }
+
+    .logo-box.is-fallback .logo-img {
+      display: none;
+    }
+
+    .logo-box.is-fallback .logo-fallback {
+      display: block;
+    }
+
+    .profile-name {
+      font-size: 1.625rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .profile-role {
+      font-size: 0.9375rem;
+      font-weight: 400;
+      color: var(--text-secondary);
+      line-height: 1.4;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(201, 168, 76, 0.08);
+      border: 1px solid rgba(201, 168, 76, 0.28);
+      color: var(--gold-light);
+      font-size: 0.78125rem;
+      font-weight: 500;
+      letter-spacing: 0.015em;
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold-light);
+      box-shadow: 0 0 8px rgba(228, 199, 112, 0.85);
+      flex-shrink: 0;
+    }
+
+    /* Primary CTA */
+    .cta-save {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 54px;
+      padding: 15px 20px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
+      color: #0D0D0D;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+      box-shadow:
+        0 8px 24px rgba(201, 168, 76, 0.28),
+        0 1px 0 rgba(255, 255, 255, 0.35) inset;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .cta-save:hover {
+      filter: brightness(1.05);
+      box-shadow:
+        0 10px 28px rgba(201, 168, 76, 0.36),
+        0 1px 0 rgba(255, 255, 255, 0.4) inset;
+    }
+
+    .cta-save:active {
+      transform: scale(0.985);
+    }
+
+    .cta-save svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    /* Quick Action Tiles */
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .action-tile {
+      appearance: none;
+      -webkit-appearance: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 76px;
+      padding: 12px 6px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .action-tile:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-hover);
+    }
+
+    .action-tile:active {
+      transform: scale(0.96);
+      background: var(--surface-hover);
+    }
+
+    .action-tile svg {
+      width: 21px;
+      height: 21px;
+      color: var(--gold-light);
+      flex-shrink: 0;
+    }
+
+    .action-tile span {
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+
+    /* Main Link Cards */
+    .link-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .link-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .link-card:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-hover);
+    }
+
+    .link-card:active {
+      transform: scale(0.988);
+      background: var(--surface-hover);
+    }
+
+    .link-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: rgba(201, 168, 76, 0.1);
+      border: 1px solid rgba(201, 168, 76, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-light);
+      flex-shrink: 0;
+    }
+
+    .link-icon svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .link-text {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .link-title {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .link-sub {
+      font-size: 0.78125rem;
+      color: var(--text-muted);
+      line-height: 1.3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .link-arrow {
+      width: 18px;
+      height: 18px;
+      color: var(--gold);
+      opacity: 0.75;
+      flex-shrink: 0;
+      transition: transform 0.16s ease, opacity 0.16s ease;
+    }
+
+    .link-card:hover .link-arrow {
+      transform: translateX(2px);
+      opacity: 1;
+    }
+
+    /* Footer */
+    .card-footer {
+      text-align: center;
+      padding-top: 8px;
+      font-size: 0.6875rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    /* Focus visibility */
+    .cta-save:focus-visible,
+    .action-tile:focus-visible,
+    .link-card:focus-visible {
+      outline: 2px solid var(--gold-light);
+      outline-offset: 2px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+      transform: translate(-50%, 16px);
+      background: #1E1C16;
+      color: var(--text);
+      border: 1px solid rgba(228, 199, 112, 0.45);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.84375rem;
+      font-weight: 500;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @media (max-width: 340px) {
+      .quick-actions {
+        gap: 8px;
+      }
+      .action-tile {
+        font-size: 0.6875rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card-wrap">
+    <!-- Header -->
+    <header class="profile-header">
+      <div class="logo-box" id="logoBox">
+        <img
+          src="../assets/logo.png"
+          alt="Eldaby PCB logo"
+          class="logo-img"
+          width="62"
+          height="62"
+          onerror="this.parentElement.classList.add('is-fallback')"
+        >
+        <span class="logo-fallback" aria-hidden="true">E</span>
+      </div>
+      <h1 class="profile-name">Seif Eldaby</h1>
+      <p class="profile-role">Hardware &amp; PCB Design Engineer</p>
+      <div class="badge">
+        <span class="badge-dot" aria-hidden="true"></span>
+        <span>Eldaby PCB &bull; Assiut, Egypt</span>
+      </div>
+    </header>
+
+    <!-- Primary Gold CTA -->
+    <a href="./seif-eldaby.vcf" class="cta-save">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+        <circle cx="9" cy="7" r="4"/>
+        <line x1="19" y1="8" x2="19" y2="14"/>
+        <line x1="22" y1="11" x2="16" y2="11"/>
+      </svg>
+      <span>Save Contact</span>
+    </a>
+
+    <!-- 4 Quick Action Tiles -->
+    <section class="quick-actions" aria-label="Quick actions">
+      <a href="tel:+201551276259" class="action-tile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        <span>Call</span>
+      </a>
+
+      <a href="https://wa.me/201551276259" target="_blank" rel="noopener noreferrer" class="action-tile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+        </svg>
+        <span>WhatsApp</span>
+      </a>
+
+      <a href="mailto:seif123eldaby@gmail.com" class="action-tile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="4" width="20" height="16" rx="2"/>
+          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+        </svg>
+        <span>Email</span>
+      </a>
+
+      <button type="button" id="shareBtn" class="action-tile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="18" cy="5" r="3"/>
+          <circle cx="6" cy="12" r="3"/>
+          <circle cx="18" cy="19" r="3"/>
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+        </svg>
+        <span>Share</span>
+      </button>
+    </section>
+
+    <!-- Main Link Cards -->
+    <nav class="link-list" aria-label="Links">
+      <a href="https://seifeldaby.github.io/portfolio/?v=2" target="_blank" rel="noopener noreferrer" class="link-card">
+        <div class="link-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="4" width="16" height="16" rx="2"/>
+            <rect x="9" y="9" width="6" height="6"/>
+            <line x1="9" y1="1" x2="9" y2="4"/>
+            <line x1="15" y1="1" x2="15" y2="4"/>
+            <line x1="9" y1="20" x2="9" y2="23"/>
+            <line x1="15" y1="20" x2="15" y2="23"/>
+            <line x1="20" y1="9" x2="23" y2="9"/>
+            <line x1="20" y1="14" x2="23" y2="14"/>
+            <line x1="1" y1="9" x2="4" y2="9"/>
+            <line x1="1" y1="14" x2="4" y2="14"/>
+          </svg>
+        </div>
+        <div class="link-text">
+          <span class="link-title">Portfolio &amp; Projects</span>
+          <span class="link-sub">seifeldaby.github.io/portfolio</span>
+        </div>
+        <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m9 18 6-6-6-6"/>
+        </svg>
+      </a>
+
+      <a href="https://www.linkedin.com/in/seif-eldaby" target="_blank" rel="noopener noreferrer" class="link-card">
+        <div class="link-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+            <rect x="2" y="9" width="4" height="12"/>
+            <circle cx="4" cy="4" r="2"/>
+          </svg>
+        </div>
+        <div class="link-text">
+          <span class="link-title">LinkedIn</span>
+          <span class="link-sub">linkedin.com/in/seif-eldaby</span>
+        </div>
+        <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m9 18 6-6-6-6"/>
+        </svg>
+      </a>
+
+      <a href="https://github.com/seifeldaby" target="_blank" rel="noopener noreferrer" class="link-card">
+        <div class="link-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
+            <path d="M9 18c-4.51 2-5-2-7-2"/>
+          </svg>
+        </div>
+        <div class="link-text">
+          <span class="link-title">GitHub</span>
+          <span class="link-sub">github.com/seifeldaby</span>
+        </div>
+        <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m9 18 6-6-6-6"/>
+        </svg>
+      </a>
+    </nav>
+
+    <!-- Footer -->
+    <footer class="card-footer">
+      NFC Digital Card &bull; Eldaby PCB
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Link copied to clipboard</div>
+
+  <script>
+    (function () {
+      var shareUrl = 'https://seifeldaby.github.io/portfolio/card/';
+      var shareBtn = document.getElementById('shareBtn');
+      var toast = document.getElementById('toast');
+      var toastTimer;
+
+      function showToast(message) {
+        if (!toast) return;
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove('show');
+        }, 2400);
+      }
+
+      function fallbackCopy(text) {
+        var area = document.createElement('textarea');
+        area.value = text;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        area.style.top = '-9999px';
+        document.body.appendChild(area);
+        area.select();
+        var copied = false;
+        try {
+          copied = document.execCommand('copy');
+        } catch (err) {
+          copied = false;
+        }
+        document.body.removeChild(area);
+        return copied;
+      }
+
+      if (shareBtn) {
+        shareBtn.addEventListener('click', function () {
+          if (navigator.share) {
+            navigator.share({
+              title: 'Seif Eldaby — Hardware & PCB Design Engineer',
+              text: 'Connect with Seif Eldaby (Eldaby PCB)',
+              url: shareUrl
+            }).catch(function (err) {
+              if (err && err.name === 'AbortError') return;
+              copyLink();
+            });
+          } else {
+            copyLink();
+          }
+        });
+      }
+
+      function copyLink() {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareUrl).then(function () {
+            showToast('Link copied to clipboard');
+          }).catch(function () {
+            showToast(fallbackCopy(shareUrl) ? 'Link copied to clipboard' : 'Copy failed — share URL manually');
+          });
+        } else {
+          showToast(fallbackCopy(shareUrl) ? 'Link copied to clipboard' : 'Copy failed — share URL manually');
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
