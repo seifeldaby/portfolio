@@ -809,7 +809,7 @@ h1 span { color: var(--gold); }
 
 /* ── FOOTER (shared across all pages) ── */
 footer.site-footer {
-  padding: 2rem 4rem;
+  padding: 2rem 6.5rem 2rem 4rem;
   border-top: 0.5px solid var(--border);
   display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
   gap: 1rem;
