@@ -384,7 +384,7 @@ if (contactForm) {
   });
 })();
 
-// ── REVIEWS & RECOMMENDATIONS (Firebase Firestore REST — zero-downtime moderation) ──
+// ── REVIEWS & RECOMMENDATIONS (Firebase Firestore REST) ──
 const FB_ID  = (typeof FIREBASE_PROJECT_ID !== 'undefined') ? FIREBASE_PROJECT_ID : '';
 const FB_KEY = (typeof FIREBASE_API_KEY !== 'undefined') ? FIREBASE_API_KEY : '';
 
@@ -441,15 +441,13 @@ const FB_KEY = (typeof FIREBASE_API_KEY !== 'undefined') ? FIREBASE_API_KEY : ''
     const f = doc.fields || {};
     const str = k => (f[k] && f[k].stringValue) || '';
     const d = f.createdAt && f.createdAt.timestampValue ? new Date(f.createdAt.timestampValue) : null;
-    const approved = f.approved && typeof f.approved.booleanValue === 'boolean' ? f.approved.booleanValue : true;
     return {
       name: str('name'),
       role: str('role'),
       message: str('message'),
       type: str('type') === 'review' ? 'review' : 'recommendation',
       rating: Math.min(5, Math.max(0, parseInt(f.rating && f.rating.integerValue, 10) || 0)),
-      date: d && !isNaN(d) ? d.toLocaleDateString('en-GB', { year: 'numeric', month: 'short', day: 'numeric' }) : '',
-      approved
+      date: d && !isNaN(d) ? d.toLocaleDateString('en-GB', { year: 'numeric', month: 'short', day: 'numeric' }) : ''
     };
   }
 
@@ -470,11 +468,10 @@ const FB_KEY = (typeof FIREBASE_API_KEY !== 'undefined') ? FIREBASE_API_KEY : ''
       });
       if (!res.ok) throw new Error(res.status);
       const rows = await res.json();
-      // Filter out only explicitly unapproved reviews so existing legacy reviews stay visible
       items = rows
         .filter(r => r.document)
         .map(r => parse(r.document))
-        .filter(r => r.name && r.message && r.approved !== false);
+        .filter(r => r.name && r.message);
       loaded = true;
       render();
     } catch (e) {
@@ -557,7 +554,7 @@ const FB_KEY = (typeof FIREBASE_API_KEY !== 'undefined') ? FIREBASE_API_KEY : ''
       return;
     }
 
-    btn.disabled = true; btn.textContent = 'Submitting…';
+    btn.disabled = true; btn.textContent = 'Posting…';
     try {
       if (configured) {
         const res = await fetch(`${BASE}/reviews?key=${FB_KEY}`, {
@@ -570,13 +567,13 @@ const FB_KEY = (typeof FIREBASE_API_KEY !== 'undefined') ? FIREBASE_API_KEY : ''
               type: { stringValue: data.type },
               message: { stringValue: data.message },
               rating: { integerValue: String(data.rating) },
-              approved: { booleanValue: false },
               createdAt: { timestampValue: new Date().toISOString() }
             }
           })
         });
         if (!res.ok) throw new Error(res.status);
-        msg.textContent = '✓ Thank you! Your ' + data.type + ' has been submitted for approval.';
+        msg.textContent = '✓ Thank you! Your ' + data.type + ' has been published.';
+        await window.loadReviews(true);
       } else {
         const fd = new FormData();
         fd.append('subject', 'New ' + data.type + ' from the portfolio');
