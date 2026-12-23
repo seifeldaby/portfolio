@@ -73,17 +73,59 @@
       background-attachment: fixed;
       padding:
         calc(24px + env(safe-area-inset-top, 0px))
-        calc(18px + env(safe-area-inset-right, 0px))
+        env(safe-area-inset-right, 0px)
         calc(32px + env(safe-area-inset-bottom, 0px))
-        calc(18px + env(safe-area-inset-left, 0px));
+        env(safe-area-inset-left, 0px);
+    }
+
+    body.modal-open {
+      overflow: hidden;
     }
 
     .card-wrap {
+      position: relative;
       width: 100%;
-      max-width: 400px;
+      max-width: 436px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
       gap: 20px;
+    }
+
+    /* Top-right QR Button */
+    .qr-btn {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--surface-hover);
+      border: 1px solid rgba(201, 168, 76, 0.24);
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+      -webkit-tap-highlight-color: transparent;
+      z-index: 2;
+    }
+
+    .qr-btn:hover {
+      border-color: var(--gold);
+      background: #232018;
+      box-shadow: 0 0 18px rgba(201, 168, 76, 0.2);
+    }
+
+    .qr-btn:active {
+      transform: scale(0.95);
+      border-color: var(--gold-light);
+    }
+
+    .qr-btn svg {
+      width: 20px;
+      height: 20px;
     }
 
     /* Header */
@@ -107,6 +149,7 @@
       height: 108px;
       border-radius: 50%;
       overflow: hidden;
+      isolation: isolate;
       border: 2px solid var(--gold);
       background: var(--surface);
       box-shadow:
@@ -118,9 +161,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 20%;
-      transform: scale(1.8);
-      transform-origin: 43% 8%;
+      object-position: center;
       display: block;
     }
 
@@ -376,11 +417,124 @@
     }
 
     /* Focus visibility */
+    .qr-btn:focus-visible,
+    .qr-close:focus-visible,
     .cta-save:focus-visible,
     .action-tile:focus-visible,
     .link-card:focus-visible {
       outline: 2px solid var(--gold-light);
       outline-offset: 2px;
+    }
+
+    /* QR Modal */
+    .qr-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(8, 8, 8, 0.78);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
+    }
+
+    .qr-modal.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .qr-modal-card {
+      position: relative;
+      width: 100%;
+      max-width: 312px;
+      padding: 26px 24px 22px;
+      border-radius: 20px;
+      background: var(--surface);
+      border: 1px solid var(--gold);
+      box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.75),
+        0 0 40px rgba(201, 168, 76, 0.14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transform: scale(0.95);
+      transition: transform 0.2s ease;
+    }
+
+    .qr-modal.open .qr-modal-card {
+      transform: scale(1);
+    }
+
+    .qr-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(201, 168, 76, 0.22);
+      background: var(--surface-hover);
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .qr-close:hover {
+      border-color: var(--gold);
+      color: var(--gold-light);
+      background: #232018;
+    }
+
+    .qr-close svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .qr-modal-title {
+      font-size: 1.125rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    .qr-code-box {
+      background: #FFFFFF;
+      padding: 14px;
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      margin-bottom: 16px;
+      line-height: 0;
+    }
+
+    .qr-svg {
+      width: 210px;
+      height: 210px;
+      display: block;
+    }
+
+    .qr-caption {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--gold-light);
+      margin-bottom: 3px;
+    }
+
+    .qr-url {
+      font-size: 0.75rem;
+      color: var(--text-muted);
     }
 
     /* Toast */
@@ -420,13 +574,32 @@
   </style>
 </head>
 <body>
-  <main class="card-wrap">
+  <main class="card card-wrap">
+    <button
+      type="button"
+      id="qrBtn"
+      class="qr-btn"
+      aria-label="Show QR code"
+      aria-haspopup="dialog"
+      aria-controls="qrModal"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="1"/>
+        <rect x="14" y="3" width="7" height="7" rx="1"/>
+        <rect x="3" y="14" width="7" height="7" rx="1"/>
+        <path d="M14 14h3v3h-3z"/>
+        <path d="M21 14v.01"/>
+        <path d="M21 18v3h-3"/>
+        <path d="M14 21h.01"/>
+      </svg>
+    </button>
+
     <!-- Header -->
     <header class="profile-header">
       <div class="avatar-wrap">
         <div class="avatar-frame">
           <img
-            src="../assets/seif-photo.png"
+            src="./avatar.jpg"
             alt="Seif Eldaby"
             class="avatar-photo"
             width="108"
@@ -469,7 +642,7 @@
         <span>Call</span>
       </a>
 
-      <a href="https://wa.me/201551276259" target="_blank" rel="noopener noreferrer" class="action-tile">
+      <a href="https://wa.me/201551276259?text=Hi%20Seif%2C%20I%20just%20tapped%20your%20NFC%20card!" target="_blank" rel="noopener noreferrer" class="action-tile">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
         </svg>
@@ -562,6 +735,23 @@
     </footer>
   </main>
 
+  <div class="qr-modal" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle" aria-hidden="true">
+    <div class="qr-modal-card">
+      <button type="button" id="qrCloseBtn" class="qr-close" aria-label="Close QR code">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+      <h2 class="qr-modal-title" id="qrModalTitle">Seif Eldaby</h2>
+      <div class="qr-code-box">
+        <svg class="qr-svg" role="img" aria-label="QR code for Seif Eldaby digital business card" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 35 35" shape-rendering="crispEdges"><path fill="#FFFFFF" d="M0 0h35v35H0z"/><path stroke="#000000" d="M1 1.5h7m1 0h1m6 0h3m3 0h1m1 0h1m2 0h7M1 2.5h1m5 0h1m2 0h1m6 0h2m1 0h1m1 0h2m3 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m2 0h2m1 0h2m8 0h3m1 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m1 0h2m4 0h1m2 0h5m1 0h1m2 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m1 0h1m3 0h3m3 0h4m2 0h1m1 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m1 0h3m2 0h2m1 0h1m2 0h1m2 0h1m3 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M9 8.5h1m3 0h1m2 0h3m3 0h2m1 0h1M1 9.5h1m3 0h1m1 0h4m7 0h1m1 0h11m2 0h1M1 10.5h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m2 0h1m4 0h1m1 0h1m3 0h3M1 11.5h1m3 0h3m4 0h2m2 0h1m1 0h1m2 0h4m1 0h2m2 0h1m1 0h1M1 12.5h1m1 0h2m8 0h1m1 0h1m2 0h5m2 0h3M1 13.5h2m1 0h4m2 0h2m2 0h3m2 0h3m3 0h1m1 0h1m1 0h2m2 0h1M1 14.5h1m1 0h4m3 0h5m2 0h2m1 0h1m2 0h4m3 0h2M2 15.5h2m3 0h4m4 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m2 0h3M2 16.5h1m1 0h1m1 0h1m2 0h7m2 0h1m1 0h8M1 17.5h1m3 0h4m2 0h3m2 0h1m1 0h1m2 0h3m1 0h1m1 0h1m1 0h1m2 0h1M2 18.5h4m3 0h2m3 0h1m1 0h3m3 0h1m1 0h1m5 0h2M3 19.5h2m2 0h1m2 0h2m1 0h1m1 0h2m2 0h1m4 0h2m2 0h1m1 0h1m1 0h1M2 20.5h1m3 0h1m2 0h2m1 0h1m1 0h4m2 0h2m1 0h2m1 0h3m4 0h1M4 21.5h1m2 0h1m1 0h3m1 0h5m5 0h3m1 0h1m1 0h2m1 0h2M1 22.5h3m1 0h2m1 0h1m3 0h1m6 0h3m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1M4 23.5h1m1 0h3m1 0h1m2 0h2m1 0h1m1 0h2m1 0h4m4 0h1m1 0h2M6 24.5h1m3 0h3m1 0h6m2 0h1m3 0h3M1 25.5h2m2 0h3m2 0h2m1 0h3m2 0h1m1 0h4m1 0h5M9 26.5h1m2 0h1m2 0h3m1 0h1m1 0h1m3 0h1m3 0h1m1 0h1M1 27.5h7m1 0h3m2 0h1m1 0h3m2 0h3m1 0h1m1 0h1m1 0h2m1 0h1M1 28.5h1m5 0h1m2 0h1m4 0h1m2 0h2m2 0h1m2 0h1m3 0h1m2 0h2M1 29.5h1m1 0h3m1 0h1m1 0h2m1 0h5m2 0h1m1 0h1m3 0h6M1 30.5h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h1m2 0h1m2 0h1m2 0h3m1 0h4m1 0h1M1 31.5h1m1 0h3m1 0h1m2 0h1m3 0h2m1 0h1m2 0h1m2 0h1m3 0h4M1 32.5h1m5 0h1m3 0h5m2 0h1m1 0h4m1 0h1M1 33.5h7m1 0h1m2 0h5m1 0h2m2 0h4m1 0h1m5 0h1"/></svg>
+      </div>
+      <p class="qr-caption">Scan to open card</p>
+      <p class="qr-url">seifeldaby.github.io/portfolio/card</p>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite">Link copied to clipboard</div>
 
   <script>
@@ -569,7 +759,39 @@
       var shareUrl = 'https://seifeldaby.github.io/portfolio/card/';
       var shareBtn = document.getElementById('shareBtn');
       var toast = document.getElementById('toast');
+      var qrBtn = document.getElementById('qrBtn');
+      var qrModal = document.getElementById('qrModal');
+      var qrCloseBtn = document.getElementById('qrCloseBtn');
       var toastTimer;
+
+      function openQrModal() {
+        if (!qrModal) return;
+        qrModal.classList.add('open');
+        qrModal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('modal-open');
+        if (qrCloseBtn) qrCloseBtn.focus();
+      }
+
+      function closeQrModal() {
+        if (!qrModal || !qrModal.classList.contains('open')) return;
+        qrModal.classList.remove('open');
+        qrModal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('modal-open');
+        if (qrBtn) qrBtn.focus();
+      }
+
+      if (qrBtn && qrModal) {
+        qrBtn.addEventListener('click', openQrModal);
+        if (qrCloseBtn) {
+          qrCloseBtn.addEventListener('click', closeQrModal);
+        }
+        qrModal.addEventListener('click', function (event) {
+          if (event.target === qrModal) closeQrModal();
+        });
+        document.addEventListener('keydown', function (event) {
+          if (event.key === 'Escape') closeQrModal();
+        });
+      }
 
       function showToast(message) {
         if (!toast) return;
